@@ -12,7 +12,7 @@ Deno.serve(async(req)=>{
  if(error||!client||!client.active) return json({error:"invalid_api_key"},401);
  if(!client.scopes.includes("catalog:read")) return json({error:"insufficient_scope"},403);
  const url=new URL(req.url),slug=url.searchParams.get("slug"),id=url.searchParams.get("id");
- let query=supabase.from("products").select("id,name,slug,description,price,compare_at_price,status,subcategory,attributes,discount_percent,return_policy,created_at,updated_at").eq("status","approved").limit(50);
+ let query=supabase.from("products").select("id,name,slug,description,price,compare_at_price,status,subcategory,attributes,discount_percent,return_policy,created_at,updated_at").eq("status","active").limit(50);
  if(slug) query=query.eq("slug",slug); if(id) query=query.eq("id",id);
  const {data,error:e}=await query; if(e) return json({error:"upstream_error"},500);
  await supabase.from("api_clients").update({last_used_at:new Date().toISOString()}).eq("id",client.id);
