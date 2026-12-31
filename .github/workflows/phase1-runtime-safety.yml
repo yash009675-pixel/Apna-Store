@@ -1,0 +1,40 @@
+name: Phase 1 Runtime Safety Tests
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "about.html"
+      - "admin-logistics.html"
+      - "admin-orders.html"
+      - "admin-product.html"
+      - "admin-products.html"
+      - "coupon-center.html"
+      - "inventory-center.html"
+      - "order-detail.html"
+      - "order-success.html"
+      - "return-management.html"
+      - "return-request.html"
+      - "supabase/functions/apna-public-api-v1/index.ts"
+      - "support-center.js"
+      - "visual-search.js"
+      - "phase31-ai-listing.js"
+      - "tests/phase1-runtime-safety.test.cjs"
+      - ".github/workflows/phase1-runtime-safety.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run Phase 1 regression tests
+        run: node --test tests/phase1-runtime-safety.test.cjs
